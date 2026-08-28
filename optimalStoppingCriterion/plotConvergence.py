@@ -80,7 +80,11 @@ class PlotConvergence():
       index += 1
 
   def _get_plot_handle(self, row, col):
-    if len(self.boundaries) == 1:
+    if len(self.boundaries) == 1 and len(self.coefficients) == 1:
+      return self.ax
+    elif len(self.boundaries) == 1:
       return self.ax[col]
-    elif len(self.coefficients) > 1:
+    elif len(self.coefficients) == 1:
+      return self.ax[row]
+    else:
       return self.ax[row, col]
